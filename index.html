@@ -21,10 +21,16 @@
   <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)">
   <!-- Until the app paints its own: no white behind it, nor in the safe areas. -->
   <style>
-    html, body { background: #f8fafc; }
+    /* The ground and the track of the bar: the system's, until the player has
+       picked a theme in the app, which the page then keeps (see below). */
+    :root { --ground: #f8fafc; --track: 16%; }
     @media (prefers-color-scheme: dark) {
-      html, body { background: #020617; }
+      :root { --ground: #020617; --track: 22%; }
     }
+    html[data-theme="light"] { --ground: #f8fafc; --track: 16%; }
+    html[data-theme="dark"] { --ground: #020617; --track: 22%; }
+    html[data-theme="black"] { --ground: #000000; --track: 22%; }
+    html, body { background: var(--ground); }
     /* The splash of the page, until the app draws its own: the logo and the
        brand of the native splash, and a bar that fills as the app loads. */
     /* The accent of the app; the one it starts with until the player picks. */
@@ -33,7 +39,7 @@
        nothing jumps as it takes over: the logo is 288 * 0.92 * 671 / 960 wide,
        a little left of the middle; the brand is 200 x 80, 60 up from the foot. */
     #splash {
-      position: fixed; inset: 0; z-index: 2147482000; background: #f8fafc;
+      position: fixed; inset: 0; z-index: 2147482000; background: var(--ground);
       transition: opacity 280ms ease;
     }
     #splash.done { opacity: 0; pointer-events: none; }
@@ -49,7 +55,7 @@
       position: absolute; left: 50%; top: calc(50% + 100px);
       width: min(46vw, 180px); height: 6px; transform: translateX(-50%);
       border-radius: 3px; background: rgba(37, 99, 235, 0.16);
-      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      background: color-mix(in srgb, var(--accent) var(--track), transparent);
       overflow: hidden;
     }
     #splash .fill {
@@ -63,16 +69,24 @@
       position: absolute; left: 50%; bottom: 60px;
       width: 136.75px; height: 80px; transform: translateX(-50%);
     }
-    @media (prefers-color-scheme: dark) {
-      #splash { background: #020617; }
-      #splash .track {
-        background: rgba(37, 99, 235, 0.22);
-        background: color-mix(in srgb, var(--accent) 22%, transparent);
-      }
-    }
     /* No pull to refresh, no bounce, no swipe from the edge to another page. */
     html, body { overscroll-behavior: none; }
   </style>
+  <script>
+    // The theme the player picked, kept by the app on its last visit: the
+    // ground, and the colour of the browser's bars with it.
+    try {
+      var theme = localStorage.getItem('splash-theme');
+      var grounds = { light: '#f8fafc', dark: '#020617', black: '#000000' };
+      if (grounds[theme]) {
+        document.documentElement.setAttribute('data-theme', theme);
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < metas.length; i++) {
+          metas[i].setAttribute('content', grounds[theme]);
+        }
+      }
+    } catch (e) {}
+  </script>
   <script>
     // The accent the player picked, kept by the app on its last visit.
     try {
