@@ -41,8 +41,61 @@ if (!window._flutter) {
 _flutter.buildConfig = {"engineRevision":"95122026668d749d712dbdb069255e7385e5029f","wasmHashes":{"webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","wimp.wasm":"ff8c68c4930436f8b0e9e18d75e8dd643c4f0c6fc26acb52de6ed7196b05d113","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","main.dart.wasm":"3760fcdb979de18f4afa75ea7177730f5fa83478c1567e1022f3094bebcba180"},"builds":[{"compileTarget":"dart2wasm","renderer":"skwasm","mainWasmPath":"main.dart.wasm","jsSupportRuntimePath":"main.dart.mjs"},{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}]};
 _flutter.supportsDart2Wasm = (WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0]))&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))&&!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,2,23,1,14,119,97,115,109,58,106,115,45,115,116,114,105,110,103,4,99,97,115,116,0,0]),{"builtins":["js-string"]})&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,13,1,11,0,2,64,31,64,1,2,0,11,11,11])));
 
-_flutter.loader.load({
-  serviceWorkerSettings: {
-    serviceWorkerVersion: "1712623944" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
+
+(function () {
+  var splash = document.getElementById('splash');
+  var bar = document.getElementById('splash-bar');
+
+  // The bar is as far as the loading is: each stage raises the level it is
+  // heading for, and between two stages it creeps on towards the next, so that
+  // it never stands still.
+  var shown = 0.04;
+  var target = 0.04;
+  var cap = 0.6;
+  var finished = false;
+
+  function stage(reached, next) {
+    target = Math.max(target, reached);
+    cap = next;
   }
-});
+
+  function frame() {
+    if (!splash || !bar) return;
+    if (!finished) target += (cap - target) * 0.012;
+    shown += (target - shown) * 0.12;
+    bar.style.transform = 'scaleX(' + Math.min(shown, 1).toFixed(4) + ')';
+    if (!(finished && shown > 0.995)) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  function hide() {
+    if (finished || !splash) return;
+    finished = true;
+    target = 1;
+    // Let the bar reach its end, then it goes and the splash of the app
+    // takes over.
+    setTimeout(function () {
+      splash.classList.add('filled');
+      setTimeout(function () {
+        splash.classList.add('done');
+        setTimeout(function () { splash.remove(); }, 400);
+      }, 220);
+    }, 300);
+  }
+  window.addEventListener('flutter-first-frame', hide);
+
+  _flutter.loader.load({
+    serviceWorkerSettings: {
+      serviceWorkerVersion: "1806541055" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
+    },
+    onEntrypointLoaded: async function (engineInitializer) {
+      stage(0.7, 0.85);
+      var appRunner = await engineInitializer.initializeEngine();
+      stage(0.9, 0.97);
+      await appRunner.runApp();
+      // The first frame ends the splash; this is for a browser that is late
+      // to report it.
+      setTimeout(hide, 5000);
+    },
+  });
+})();
