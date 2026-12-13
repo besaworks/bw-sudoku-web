@@ -3,7 +3,7 @@
 BW - Sudoku uygulamasının web yayın dosyaları. Oyun:
 https://besaworks.github.io/bw-sudoku-web/
 
-Bu repo yalnızca derlenmiş çıktıyı tutar (`flutter build web --wasm --release`).
+Bu repo yalnızca derlenmiş çıktıyı tutar (`flutter build web --release`).
 
 ## Lisans dosyasındaki e-posta adresleri
 
