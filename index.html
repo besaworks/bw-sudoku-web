@@ -25,7 +25,22 @@
     @media (prefers-color-scheme: dark) {
       html, body { background: #020617; }
     }
+    /* No pull to refresh, no bounce, no swipe from the edge to another page. */
+    html, body { overscroll-behavior: none; }
   </style>
+  <script>
+    // A finger that starts at the very edge is not a swipe to the previous
+    // page: browsers that still offer one are told it is not theirs.
+    (function () {
+      var edge = 24;
+      document.addEventListener('touchstart', function (e) {
+        var t = e.touches[0];
+        if (t && (t.clientX < edge || t.clientX > window.innerWidth - edge)) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+    })();
+  </script>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
