@@ -9,7 +9,9 @@
   <meta name="author" content="besaworks">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Not black-translucent: iOS then lays the app out one status bar short and
+       blurs its top. It reads this only as the app is added to the home screen. -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="BW - Sudoku">
   <title>BW - Sudoku</title>
   <link rel="icon" href="favicon.ico" sizes="any">

@@ -4,7 +4,7 @@
   "start_url": ".",
   "display": "standalone",
   "background_color": "#020617",
-  "theme_color": "#2563EB",
+  "theme_color": "#000000",
   "description": "bw-sudoku by besaworks — Age-adaptive 4x4, 6x6, and 9x9 Sudoku.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
