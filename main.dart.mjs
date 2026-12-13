@@ -132,8 +132,7 @@ class CompiledApp {
       DG: x0 => x0.v8BreakIterator,
       DH: (x0,x1) => { x0.placeholder = x1 },
       DI: (x0,x1) => { x0.scrollLeft = x1 },
-      DJ: (ms, c) =>
-      setInterval(() => dartInstance.exports.$invokeCallback(c), ms),
+      DJ: (handle) => clearInterval(handle),
       DK: x0 => x0.format,
       DL: x0 => x0.hidden,
       E: (exn) => {
@@ -157,7 +156,8 @@ class CompiledApp {
       EG: () => globalThis.Intl,
       EH: (x0,x1) => { x0.autocomplete = x1 },
       EI: (x0,x1) => { x0.spellcheck = x1 },
-      EJ: () => Date.now(),
+      EJ: (ms, c) =>
+      setInterval(() => dartInstance.exports.$invokeCallback(c), ms),
       EK: (x0,x1,x2,x3,x4) => x0.getImageData(x1,x2,x3,x4),
       EL: x0 => x0.hostElement,
       F: () => new Error().stack,
@@ -169,7 +169,7 @@ class CompiledApp {
       FG: (x0,x1) => x0.segment(x1),
       FH: (x0,x1) => { x0.type = x1 },
       FI: (x0,x1) => { x0.disabled = x1 },
-      FJ: (handle) => clearInterval(handle),
+      FJ: () => Date.now(),
       FK: x0 => x0.data,
       FL: x0 => x0.location,
       G: s => JSON.stringify(s),
