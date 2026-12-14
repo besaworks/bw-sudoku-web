@@ -85,8 +85,14 @@ _flutter.supportsDart2Wasm = (WebAssembly.validate(new Uint8Array([0,97,115,109,
   window.addEventListener('flutter-first-frame', hide);
 
   _flutter.loader.load({
+    // Flutter runs WebAssembly only on Chromium unless told otherwise; this
+    // gives Safari and every iOS browser (26.2 and later) the faster build too.
+    // Older ones still fall back to JavaScript by themselves.
+    config: {
+      wasmAllowList: { blink: true, webkit: true },
+    },
     serviceWorkerSettings: {
-      serviceWorkerVersion: "971767580" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
+      serviceWorkerVersion: "2221444359" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
     },
     onEntrypointLoaded: async function (engineInitializer) {
       stage(0.7, 0.85);
