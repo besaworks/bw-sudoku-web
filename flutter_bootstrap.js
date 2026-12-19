@@ -104,10 +104,12 @@ _flutter.supportsDart2Wasm = (WebAssembly.validate(new Uint8Array([0,97,115,109,
     // gives Safari and every iOS browser (26.2 and later) the faster build too.
     // Older ones still fall back to JavaScript by themselves.
     config: {
+      // Serve renderer files from this origin so they can load under COEP.
+      canvasKitBaseUrl: new URL('canvaskit/', document.baseURI).href,
       wasmAllowList: { blink: true, webkit: true },
     },
     serviceWorkerSettings: {
-      serviceWorkerVersion: "1628872791" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
+      serviceWorkerVersion: "2926925822" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
     },
     onEntrypointLoaded: async function (engineInitializer) {
       stage(0.7, 0.85);
