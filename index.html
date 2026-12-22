@@ -38,7 +38,15 @@
     :root { --accent: #2563eb; }
     /* Sized and placed as the splash of the app is, to the pixel, so that
        nothing jumps as it takes over: the logo is 288 * 0.92 * 671 / 960 wide,
-       a little left of the middle; the brand is 200 x 80, 60 up from the foot. */
+       a little left of the middle; the brand is 200 x 80, 60 up from the foot.
+       On a screen less than 540 tall, such as a phone on its side, all of it
+       is smaller by the same measure, so that nothing meets. --u is one unit. */
+    #splash > * { --u: min(1px, calc(100vh / 540)); }
+    /* Not the height of the window: the bars of a browser cover some of it. */
+    @supports (height: 1cqh) {
+      #splash { container-type: size; }
+      #splash > * { --u: min(1px, calc(100cqh / 540)); }
+    }
     #splash {
       position: fixed; inset: 0; z-index: 2147482000; background: var(--ground);
       transition: opacity 280ms ease;
@@ -49,12 +57,12 @@
     #splash.filled .track { opacity: 0; }
     #splash .logo {
       position: absolute; display: block;
-      width: 185.196px; height: 185.196px;
-      left: calc(50% - 100.05px); top: calc(50% - 92.46px);
+      width: calc(185.196 * var(--u)); height: calc(185.196 * var(--u));
+      left: calc(50% - 100.05 * var(--u)); top: calc(50% - 92.46 * var(--u));
     }
     #splash .track {
-      position: absolute; left: 50%; top: calc(50% + 100px);
-      width: min(46vw, 180px); height: 6px; transform: translateX(-50%);
+      position: absolute; left: 50%; top: calc(50% + 100 * var(--u));
+      width: min(46vw, calc(180 * var(--u))); height: calc(6 * var(--u)); transform: translateX(-50%);
       border-radius: 3px; background: rgba(37, 99, 235, 0.16);
       background: color-mix(in srgb, var(--accent) var(--track), transparent);
       overflow: hidden;
@@ -67,8 +75,8 @@
       transform-origin: left center; transform: scaleX(0.04);
     }
     #splash .brand {
-      position: absolute; left: 50%; bottom: 60px;
-      width: 136.75px; height: 80px; transform: translateX(-50%);
+      position: absolute; left: 50%; bottom: calc(60 * var(--u));
+      width: calc(136.75 * var(--u)); height: calc(80 * var(--u)); transform: translateX(-50%);
     }
     /* No pull to refresh, no bounce, no swipe from the edge to another page. */
     html, body { overscroll-behavior: none; }
