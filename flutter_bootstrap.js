@@ -109,7 +109,7 @@ _flutter.supportsDart2Wasm = (WebAssembly.validate(new Uint8Array([0,97,115,109,
       wasmAllowList: { blink: true, webkit: true },
     },
     serviceWorkerSettings: {
-      serviceWorkerVersion: "1833363126" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
+      serviceWorkerVersion: "517670008" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
     },
     onEntrypointLoaded: async function (engineInitializer) {
       stage(0.7, 0.85);
